@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b120d">
+<title>HosteQuiz · Buscar</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cairo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap"><div class="col" id="app" style="max-width:760px"></div></div>
+<script src="/common.js"></script>
+<script>
+// Buscador de preguntas de hostelería: muestra cada pregunta con su respuesta correcta, en el idioma elegido
+const app = document.getElementById("app");
+const VF_TXT = { es: ["Verdadero", "Falso"], pt: ["Verdadeiro", "Falso"], en: ["True", "False"], ar: ["صحيح", "خطأ"] };
+let BANK = null, query = new URLSearchParams(location.search).get("q") || "", cat = "";
+const MAX = 80;
+
+// Sin acentos y en minúsculas, para que «cafe» encuentre «café»
+const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function textOf(p) {
+  const tr = BANK.i18n?.[LANG]?.[p.id];
+  const q = tr ? tr[0] : p.q;
+  const ans = typeof p.vf === "boolean" ? VF_TXT[LANG][p.vf ? 0 : 1] : tr ? tr[1] ?? p.a[0] : p.a[0];
+  return { q, ans };
+}
+// Texto donde se busca: idioma actual + español, pregunta y todas las respuestas
+function hay(p) {
+  const tr = BANK.i18n?.[LANG]?.[p.id] || [];
+  return norm([p.q, ...(p.a || []), ...tr].join(" "));
+}
+// Resalta las palabras buscadas
+function mark(text, words) {
+  let html = esc(text);
+  for (const w of words) {
+    if (w.length < 2) continue;
+    const src = norm(text);
+    let out = "", i = 0, k;
+    const plain = text;
+    // Busca sobre el texto normalizado y corta el original en las mismas posiciones
+    const idx = [];
+    while ((k = src.indexOf(w, i)) !== -1) { idx.push(k); i = k + w.length; }
+    if (!idx.length) continue;
+    let last = 0;
+    for (const k2 of idx) { out += esc(plain.slice(last, k2)) + "<mark>" + esc(plain.slice(k2, k2 + w.length)) + "</mark>"; last = k2 + w.length; }
+    html = out + esc(plain.slice(last));
+    break; // con una palabra resaltada es suficiente y evita marcas anidadas
+  }
+  return html;
+}
+
+async function start() {
+  BANK = await (await fetch("/api/preguntas")).json();
+  BANK.preguntas.forEach((p) => (p._h = null));
+  render();
+}
+
+function render() {
+  app.innerHTML = `<div class="screen">
+    ${topbar(`<a class="backlink" href="/" title="${esc(t("backHome"))}" aria-label="${esc(t("backHome"))}">${document.documentElement.dir === "rtl" ? "→" : "←"}</a>`)}
+    <h1>${t("searchTitle")}</h1>
+    <p class="muted" style="margin-top:-6px">${t("searchLead")}</p>
+    <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="${esc(t("searchPh"))}" value="${esc(query)}" aria-label="${esc(t("search"))}"></div>
+    <div class="chips" id="cats"><button class="chip" data-c="" aria-pressed="${!cat}">${t("allTopics")}</button>${Object.keys(BANK.categorias).map((id) => `<button class="chip" data-c="${id}" aria-pressed="${cat === id}">${esc(catName(id, BANK.categorias[id]))}</button>`).join("")}</div>
+    <p class="muted small" id="count"></p>
+    <div id="res" class="results"></div>
+    ${newsLink()}</div>`;
+  const input = document.getElementById("q");
+  input.addEventListener("input", () => { query = input.value; results(); });
+  app.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => {
+    cat = b.dataset.c;
+    app.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.c === cat));
+    results();
+  }));
+  results();
+  input.focus();
+}
+
+function results() {
+  const words = norm(query).split(/\s+/).filter(Boolean);
+  let list = BANK.preguntas.filter((p) => !cat || p.c === cat);
+  if (words.length) list = list.filter((p) => { const h = (p._h ||= hay(p)); return words.every((w) => h.includes(w)); });
+  else if (!cat) list = [];
+  const count = document.getElementById("count");
+  const res = document.getElementById("res");
+  if (!words.length && !cat) { count.textContent = ""; res.innerHTML = ""; return; }
+  count.textContent = list.length ? t("nResults", { n: list.length }) : "";
+  if (!list.length) { res.innerHTML = `<p class="center">${t("noResults")}</p>`; return; }
+  res.innerHTML = list.slice(0, MAX).map((p) => {
+    const L = textOf(p);
+    return `<article class="hit">
+      <p class="hit-cat">${esc(catName(p.c, BANK.categorias[p.c]))}${p.n ? " · " + lvTag(p.n) : ""}</p>
+      <p class="hit-q">${mark(L.q, words)}</p>
+      <p class="hit-a"><span>${t("answerIs")}</span> <b>${mark(L.ans, words)}</b></p>
+    </article>`;
+  }).join("") + (list.length > MAX ? `<p class="muted small center">+${list.length - MAX}</p>` : "");
+}
+
+onLangChange = () => { BANK.preguntas.forEach((p) => (p._h = null)); render(); };
+start().catch(() => { app.innerHTML = `${topbar()}<h2>${t("loadFail")}</h2><p class="muted">${t("reload")}</p>`; });
+</script>
+</body>
+</html>

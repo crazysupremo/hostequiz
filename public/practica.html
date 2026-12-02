@@ -18,6 +18,13 @@ const app = document.getElementById("app");
 const DATA_URL = window.HQ_DATA_URL || withCurso("/api/preguntas");
 const VF_TXT = { es: ["Verdadero", "Falso"], pt: ["Verdadeiro", "Falso"], en: ["True", "False"], ar: ["صحيح", "خطأ"] };
 let BANK = null, deck = [], pos = 0, hits = 0, misses = [], answeredNow = null, streak = 0;
+// Modo estudio (respuesta al momento) o modo examen (30 s, sin ayudas, nota de 0 a 10)
+let mode = "estudio", nQ = 20, log = [], locked = false;
+const EXAM_SECS = 30;
+const EXAM = () => mode === "examen";
+const ICON_BOOK = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 5v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 7h7M8 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_CLOCK = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 let view = "pick";
 const ESO = CURSO === "eso";
 let clock = null, qEnd = 0; // reloj de examen (solo ESO)
@@ -72,10 +79,17 @@ async function start() {
 function pick() {
   view = "pick";
   const count = (id) => BANK.preguntas.filter((p) => p.c === id && lvOk(p)).length;
+  const avail = BANK.preguntas.filter((p) => chosen.has(p.c) && lvOk(p)).length;
   app.innerHTML = `<div class="screen">
-    ${topbar()}
+    ${topbar(`<a class="btn ghost small" href="/buscar.html">${ICON_SEARCH} ${t("search")}</a>`)}
     <h1>${t("practiceTitle")}</h1>
-    <p class="muted">${t("practiceLead")}</p>
+    <div class="card">
+      <h3>${t("howPractice")}</h3>
+      <div class="modepick">
+        <button type="button" class="modeopt" data-mode="estudio" aria-pressed="${mode === "estudio"}">${ICON_BOOK}<span><b>${t("modeStudy")}</b><small>${t("modeStudyDesc")}</small></span></button>
+        <button type="button" class="modeopt" data-mode="examen" aria-pressed="${mode === "examen"}">${ICON_CLOCK}<span><b>${t("modeExam")}</b><small>${t("modeExamDesc")}</small></span></button>
+      </div>
+    </div>
     <div class="card">
       <h3>${t("whatReview")}</h3>
       <div class="chips">${Object.keys(BANK.categorias).map((id) => `<button class="chip" data-c="${id}" aria-pressed="${chosen.has(id)}">${esc(catOf(id))} <span class="n">${count(id)}</span></button>`).join("")}</div>
@@ -84,12 +98,19 @@ function pick() {
       <h3>${t("level")}</h3>
       <div class="chips"><button class="chip" data-lv="0" aria-pressed="${!chosenLv.size}">${t("all")}</button>${[1, 2, 3].map((n) => `<button class="chip" data-lv="${n}" aria-pressed="${chosenLv.has(n)}"><span class="lvl lvl-${n}">●</span> ${t("lv" + n)}</button>`).join("")}</div>
     </div>
+    <div class="card">
+      <h3>${t("howMany")}</h3>
+      <div class="chips" id="nq">${[10, 20, 30, 50, 0].map((n) => `<button class="chip" data-nq="${n}" aria-pressed="${nQ === n}">${n || `<span id="avail">${t("allN", { n: avail })}</span>`}</button>`).join("")}</div>
+    </div>
     <div class="row" style="justify-content:space-between">${CURSO === "eso" ? "<span></span>" : `<a class="btn ghost" href="/crear.html">${t("createMine")}</a>`}<button class="btn big" id="go" ${chosen.size ? "" : "disabled"}>${t("start")}</button></div>${newsLink()}</div>`;
   app.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => {
     chosen.has(b.dataset.c) ? chosen.delete(b.dataset.c) : chosen.add(b.dataset.c);
     b.setAttribute("aria-pressed", chosen.has(b.dataset.c));
     document.getElementById("go").disabled = !chosen.size;
+    document.getElementById("avail").textContent = t("allN", { n: BANK.preguntas.filter((p) => chosen.has(p.c) && lvOk(p)).length });
   }));
+  app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; pick(); }));
+  app.querySelectorAll("[data-nq]").forEach((b) => b.addEventListener("click", () => { nQ = +b.dataset.nq; pick(); }));
   app.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => {
     const n = +b.dataset.lv;
     if (!n) chosenLv.clear(); else chosenLv.has(n) ? chosenLv.delete(n) : chosenLv.add(n);
@@ -100,12 +121,12 @@ function pick() {
     Sound.unlock();
     const list = BANK.preguntas.filter((p) => chosen.has(p.c) && lvOk(p));
     if (!list.length) { document.getElementById("go").textContent = t("noLevelQ"); return; }
-    run(shuffle(list));
+    run(shuffle(list).slice(0, nQ || list.length));
   });
 }
 
 function run(list) {
-  deck = list.map(prep); pos = 0; hits = 0; misses = []; streak = 0;
+  deck = list.map(prep); pos = 0; hits = 0; misses = []; streak = 0; log = []; answeredNow = null;
   ask();
 }
 
@@ -116,7 +137,7 @@ function ask(redraw) {
   const L = textOf(item);
   app.innerHTML = `<div class="screen">
     ${topbar(exitBtn() + soundBtn())}
-    <div class="qhead"><span class="pill" id="prog"></span><span class="pill">${esc(catOf(item.p.c))}${item.p.d && BANK.dominios ? " · " + esc(BANK.dominios[item.p.d]) : ""}${item.p.n ? " · " + lvTag(item.p.n) : ""}</span>${ESO ? `<span class="pill" id="clk" dir="ltr"></span>` : ""}</div>
+    <div class="qhead"><span class="pill" id="prog"></span><span class="pill">${esc(catOf(item.p.c))}${item.p.d && BANK.dominios ? " · " + esc(BANK.dominios[item.p.d]) : ""}${item.p.n ? " · " + lvTag(item.p.n) : ""}</span>${ESO || EXAM() ? `<span class="pill" id="clk" dir="ltr"></span>` : ""}</div>
     <div class="timebar"><i style="transform:scaleX(${(pos + (answeredNow !== null ? 1 : 0)) / deck.length})"></i></div>
     <p class="question" style="font-size:clamp(22px,5vw,36px)">${esc(L.q)}</p>
     ${pic(item.p)}
@@ -125,9 +146,10 @@ function ask(redraw) {
   setProg();
   app.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => answer(+b.dataset.i)));
   if (redraw && answeredNow !== null) return answer(answeredNow, true);
-  if (ESO) {
-    // Cada pregunta tiene el tiempo de su materia (Matemáticas 3 min)
-    if (!redraw || !qEnd) qEnd = Date.now() + (BANK.tiempos?.[item.p.c] || 60) * 1000;
+  if (!redraw) locked = false;
+  if (ESO || EXAM()) {
+    // Modo examen: 30 s por pregunta
+    if (!redraw || !qEnd) qEnd = Date.now() + (EXAM() ? EXAM_SECS : BANK.tiempos?.[item.p.c] || 60) * 1000;
     clearInterval(clock);
     const draw = () => {
       const left = (qEnd - Date.now()) / 1000, el = document.getElementById("clk");
@@ -141,10 +163,22 @@ function ask(redraw) {
 function answer(i, redraw) {
   const item = deck[pos];
   const right = i === item.ok;
+  if (EXAM()) {
+    // En el examen no se dice si está bien: se guarda y se pasa a la siguiente
+    if (locked) return;
+    locked = true; clearInterval(clock); qEnd = 0;
+    log.push({ item, choice: i, right });
+    if (right) hits++; else misses.push(item.p);
+    app.querySelectorAll("[data-i]").forEach((b) => { b.disabled = true; if (+b.dataset.i !== i) b.classList.add("dim"); });
+    document.getElementById("fb").innerHTML = `<p class="muted" style="text-align:center">${i < 0 ? t("timeUp") : t("examSaved")}</p>`;
+    setTimeout(() => { pos++; ask(); }, i < 0 ? 900 : 450);
+    return;
+  }
   clearInterval(clock); qEnd = 0;
   if (!redraw) {
     answeredNow = i;
     if (right) { hits++; streak++; } else { misses.push(item.p); streak = 0; }
+    log.push({ item, choice: i, right });
     if (right) { Sound.good(); buzz([30, 30, 60]); if (streak >= 3) confetti(0.4); } else { Sound.bad(); buzz(150); }
   }
   const L = textOf(item);
@@ -166,25 +200,50 @@ function answer(i, redraw) {
   nx.addEventListener("click", () => { pos++; answeredNow = null; ask(); });
 }
 
-const setProg = () => { document.getElementById("prog").innerHTML = `<bdi dir="ltr">${pos + 1} / ${deck.length}</bdi> · ${hits} ${t("hits")}`; };
+const setProg = () => { document.getElementById("prog").innerHTML = `<bdi dir="ltr">${pos + 1} / ${deck.length}</bdi>` + (EXAM() ? "" : ` · ${hits} ${t("hits")}`); };
 
 function done(redraw) {
   view = "done";
+  clearInterval(clock);
   const pct = Math.round((hits / deck.length) * 100);
+  const nota = (hits / deck.length) * 10, pass = nota >= 5;
+  // Resultado por tema, los más flojos primero
+  const by = {};
+  for (const x of log) { const c = x.item.p.c; (by[c] ||= { c, ok: 0, n: 0 }); by[c].n++; if (x.right) by[c].ok++; }
+  const rows = Object.values(by).sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n);
+  const fails = log.filter((x) => !x.right);
   app.innerHTML = `<div class="screen">
     ${topbar(exitBtn())}
-    <div class="full">
-      <p class="label">${t("result")}</p>
-      <div class="bigscore" style="font-size:clamp(60px,16vw,110px)" dir="ltr"><span id="pc">${redraw ? pct : 0}</span>%</div>
-      <h2>${t("xOfY", { a: hits, b: deck.length })}</h2>
-      <p class="muted">${pct >= 90 ? t("master") : pct >= 60 ? t("good") : t("review")}</p>
-      <div class="row" style="justify-content:center">
-        ${misses.length ? `<button class="btn" id="redo">${t("redo", { n: misses.length })}</button>` : ""}
-        <button class="btn ghost" id="back">${t("otherTopics")}</button>
-      </div>
-    </div></div>`;
-  if (!redraw) { countUp(document.getElementById("pc"), pct, 1000); if (pct >= 60) { Sound.fanfare(); confetti(pct >= 90 ? 1.3 : 0.7); } }
-  document.getElementById("redo")?.addEventListener("click", () => run(shuffle(misses)));
+    <div class="full" style="flex:none;padding-bottom:0">
+      <p class="label">${EXAM() ? t("yourGrade") : t("result")}</p>
+      <div class="bigscore" style="font-size:clamp(60px,16vw,110px)" dir="ltr">${EXAM() ? nota.toFixed(2).replace(".", LANG === "en" ? "." : ",") : `<span id="pc">${redraw ? pct : 0}</span>%`}</div>
+      ${EXAM() ? `<span class="verdict-pill ${pass ? "ok" : "bad"}">${pass ? t("passExam") : t("failExam")}</span>` : ""}
+      <h2 style="margin:0">${t("xOfY", { a: hits, b: deck.length })}</h2>
+      ${EXAM() ? "" : `<p class="muted">${pct >= 90 ? t("master") : pct >= 60 ? t("good") : t("review")}</p>`}
+    </div>
+    ${rows.length > 1 ? `<div class="card">
+      <h3>${t("byTopic")}</h3>
+      <p class="muted small" style="margin:-4px 0 8px">${t("byTopicHint")}</p>
+      <div class="comprows">${rows.map((r) => { const p = Math.round((r.ok / r.n) * 100); return `<div class="comprow">
+        <div class="row" style="justify-content:space-between;gap:8px"><span>${esc(catOf(r.c))}</span><b dir="ltr">${r.ok}/${r.n}</b></div>
+        <div class="compbar"><i style="width:${p}%;background:${p >= 70 ? "var(--ok)" : p >= 50 ? "var(--c2)" : "var(--bad)"}"></i></div></div>`; }).join("")}</div>
+    </div>` : ""}
+    ${fails.length ? `<div class="card">
+      <h3>${t("reviewFails", { n: fails.length })}</h3>
+      ${fails.map((x) => { const L = textOf(x.item); return `<details class="failq"><summary>${esc(L.q)}</summary>
+        <p class="pair"><span>${t("yourAnswer")}</span><b>${x.choice < 0 ? t("noAnswerTime") : esc(L.a[x.choice])}</b></p>
+        <p class="pair ok"><span>${t("rightAnswer")}</span><b>${esc(L.a[x.item.ok])}</b></p></details>`; }).join("")}
+    </div>` : `<p style="text-align:center">${t("noFails")}</p>`}
+    <div class="row" style="justify-content:center;flex-wrap:wrap">
+      ${misses.length ? `<button class="btn" id="redo">${EXAM() ? t("redoStudy", { n: misses.length }) : t("redo", { n: misses.length })}</button>` : ""}
+      <button class="btn ghost" id="back">${t("otherTopics")}</button>
+    </div>
+    ${newsLink()}</div>`;
+  if (!redraw) {
+    if (EXAM()) { if (pass) { Sound.fanfare(); confetti(nota >= 9 ? 1.3 : 0.7); } }
+    else { countUp(document.getElementById("pc"), pct, 1000); if (pct >= 60) { Sound.fanfare(); confetti(pct >= 90 ? 1.3 : 0.7); } }
+  }
+  document.getElementById("redo")?.addEventListener("click", () => { mode = "estudio"; run(shuffle(misses)); });
   document.getElementById("back").addEventListener("click", () => (ESO ? location.assign("/?curso=eso") : pick()));
 }
 

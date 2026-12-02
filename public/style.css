@@ -397,3 +397,14 @@ button.subj[aria-pressed="true"] { border-color: var(--caramel); box-shadow: ins
 .failq .pair, .failq .why { margin-top: 6px; }
 @media (max-width: 720px) { .pair { grid-template-columns: 1fr; gap: 2px; } }
 .comprow > .row { flex-wrap: nowrap; align-items: baseline; } .comprow > .row b { flex: none; }
+
+/* ===== Buscador de preguntas ===== */
+.searchbox input { width: 100%; font-size: 20px; padding: 16px 18px; border-radius: 16px; }
+.results { display: grid; gap: 10px; }
+.hit { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; }
+.hit p { margin: 0; }
+.hit-cat { font-size: 13px; color: var(--muted); font-weight: 700; }
+.hit-q { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.hit-a { color: var(--muted); }
+.hit-a b { color: #5fd590; }
+.hit mark { background: rgba(227, 155, 69, .35); color: inherit; border-radius: 4px; padding: 0 2px; }

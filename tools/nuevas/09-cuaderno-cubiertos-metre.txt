@@ -1,0 +1,66 @@
+@montaje
+2|Para un plato de carne, ¿cómo se colocan los cubiertos? || Cuchillo de carne a la derecha y tenedor de carne a la izquierda | Los dos a la derecha | Cuchillo a la izquierda y tenedor a la derecha | Los dos encima del plato
+Para um prato de carne, como se colocam os talheres? || Faca de carne à direita e garfo de carne à esquerda | Os dois à direita | Faca à esquerda e garfo à direita | Os dois em cima do prato
+For a meat dish, how is the cutlery laid? || Meat knife on the right, meat fork on the left | Both on the right | Knife on the left, fork on the right | Both above the plate
+ar|لطبق لحم، كيف تُرتَّب أدوات المائدة؟ || سكين اللحم على اليمين وشوكة اللحم على اليسار | الاثنتان على اليمين | السكين على اليسار والشوكة على اليمين | الاثنتان فوق الصحن
+
+2|Para una sopa, ¿qué cubierto se pone y dónde? || La cuchara sopera, a la derecha | La cuchara, a la izquierda | El tenedor, a la derecha | La cucharilla, encima del plato
+Para uma sopa, que talher se põe e onde? || A colher de sopa, à direita | A colher, à esquerda | O garfo, à direita | A colher de sobremesa, em cima do prato
+For soup, which piece of cutlery is laid, and where? || The soup spoon, on the right | The spoon, on the left | The fork, on the right | The dessert spoon, above the plate
+ar|للحساء، أي أداة توضع وأين؟ || ملعقة الحساء على اليمين | الملعقة على اليسار | الشوكة على اليمين | ملعقة الحلوى فوق الصحن
+
+2|Para un plato de pescado, ¿cómo se colocan los cubiertos? || Pala de pescado a la derecha y tenedor de pescado a la izquierda | Cuchillo de carne a la derecha y cuchara a la izquierda | Pala a la izquierda y tenedor a la derecha | Solo un tenedor
+Para um prato de peixe, como se colocam os talheres? || Faca de peixe à direita e garfo de peixe à esquerda | Faca de carne à direita e colher à esquerda | Faca de peixe à esquerda e garfo à direita | Só um garfo
+For a fish dish, how is the cutlery laid? || Fish knife on the right, fish fork on the left | Meat knife on the right, spoon on the left | Fish knife on the left, fork on the right | Just a fork
+ar|لطبق سمك، كيف تُرتَّب أدوات المائدة؟ || سكين السمك على اليمين وشوكة السمك على اليسار | سكين اللحم على اليمين والملعقة على اليسار | سكين السمك على اليسار والشوكة على اليمين | شوكة فقط
+
+2|Para un plato de verduras (por ejemplo, una menestra), ¿qué cubierto se pone? || Solo el tenedor, a la derecha | Cuchillo y tenedor de carne | Pala y tenedor de pescado | La cuchara sopera, a la izquierda
+Para um prato de legumes (por exemplo, uma menestra), que talher se põe? || Só o garfo, à direita | Faca e garfo de carne | Faca e garfo de peixe | A colher de sopa, à esquerda
+For a vegetable dish (e.g. menestra), which cutlery is laid? || Just the fork, on the right | Meat knife and fork | Fish knife and fork | The soup spoon, on the left
+ar|لطبق خضار (مثل المنيسترا)، أي أداة توضع؟ || الشوكة فقط، على اليمين | سكين وشوكة اللحم | سكين وشوكة السمك | ملعقة الحساء على اليسار
+
+2|Al marcar un postre de cuchara (justo antes de servirlo), ¿dónde va la cucharilla? || A la derecha | A la izquierda | Dentro de la copa de agua | Debajo del plato
+Ao marcar uma sobremesa de colher (logo antes de a servir), onde vai a colher de sobremesa? || À direita | À esquerda | Dentro do copo de água | Debaixo do prato
+When laying for a spoon dessert (just before serving it), where does the dessert spoon go? || On the right | On the left | In the water glass | Under the plate
+ar|عند تجهيز حلوى تؤكل بالملعقة (قبل تقديمها مباشرة)، أين توضع ملعقة الحلوى؟ || على اليمين | على اليسار | داخل كأس الماء | تحت الصحن
+
+2|Para fruta de postre, ¿qué cubiertos se ponen? || Cuchillo a la derecha y tenedor a la izquierda | Solo una cucharilla | Pala y tenedor de pescado | La cuchara sopera
+Para fruta à sobremesa, que talheres se põem? || Faca à direita e garfo à esquerda | Só uma colher de sobremesa | Faca e garfo de peixe | A colher de sopa
+For fruit as dessert, which cutlery is laid? || Knife on the right, fork on the left | Just a dessert spoon | Fish knife and fork | The soup spoon
+ar|للفاكهة كحلوى، أي أدوات توضع؟ || السكين على اليمين والشوكة على اليسار | ملعقة حلوى فقط | سكين وشوكة السمك | ملعقة الحساء
+
+2|¿Qué es la pala de pescado? || Un cuchillo ancho y sin filo para separar el pescado de las espinas | Una cuchara grande para sopas | Un tenedor de dos púas | Una espátula de cocina
+O que é a faca de peixe (pala)? || Uma faca larga e sem fio para separar o peixe das espinhas | Uma colher grande para sopas | Um garfo de dois dentes | Uma espátula de cozinha
+What is a fish knife (pala)? || A wide, blunt knife to lift fish off the bones | A large soup spoon | A two-pronged fork | A kitchen spatula
+ar|ما هي سكين السمك (pala)؟ || سكين عريضة غير حادة لفصل السمك عن الحسك | ملعقة كبيرة للحساء | شوكة بسنّين | ملعقة مسطحة للمطبخ
+
+2|vf=0|La pala de pescado se coloca a la izquierda del plato.
+A faca de peixe coloca-se à esquerda do prato.
+The fish knife is laid to the left of the plate.
+ar|سكين السمك توضع على يسار الصحن.
+
+2|vf=1|Con un plato de verduras se pone solo el tenedor, a la derecha.
+Com um prato de legumes põe-se só o garfo, à direita.
+With a vegetable dish, only the fork is laid, on the right.
+ar|مع طبق الخضار توضع الشوكة فقط، على اليمين.
+
+@servicio
+2|¿Cuál es una función del maître (jefe de sala)? || Recibir a los clientes, gestionar las reservas y acomodarlos en su mesa | Cocinar los platos principales | Fregar la vajilla | Descargar la mercancía
+Qual é uma função do maître (chefe de sala)? || Receber os clientes, gerir as reservas e sentá-los na mesa | Cozinhar os pratos principais | Lavar a loiça | Descarregar a mercadoria
+What is one of the maître d's jobs? || Greet guests, manage bookings and seat them | Cook the main dishes | Wash the dishes | Unload deliveries
+ar|ما إحدى مهام رئيس الصالة (الميتر)؟ || استقبال الزبائن وإدارة الحجوزات وإجلاسهم إلى طاولاتهم | طهي الأطباق الرئيسية | غسل الأواني | تفريغ البضائع
+
+2|¿Quién apunta las reservas y decide en qué mesa se sienta cada cliente? || El maître | El jefe de cocina | El sumiller | El ayudante de cocina
+Quem aponta as reservas e decide em que mesa se senta cada cliente? || O maître | O chefe de cozinha | O escanção | O ajudante de cozinha
+Who takes the bookings and decides which table each guest gets? || The maître d' | The head chef | The sommelier | The kitchen assistant
+ar|من يسجّل الحجوزات ويقرّر على أي طاولة يجلس كل زبون؟ || رئيس الصالة | رئيس الطهاة | خبير النبيذ | مساعد المطبخ
+
+2|¿Qué hace el maître con el personal de sala? || Lo organiza: reparte los rangos (mesas) y supervisa el servicio | Le cocina la comida | Le hace las compras | Nada, solo atiende el bar
+O que faz o maître com o pessoal de sala? || Organiza-o: distribui as zonas (mesas) e supervisiona o serviço | Cozinha-lhe a comida | Faz-lhe as compras | Nada, só atende o bar
+What does the maître d' do with the floor staff? || Organises them: assigns stations (tables) and supervises service | Cooks for them | Does their shopping | Nothing, just works the bar
+ar|ماذا يفعل رئيس الصالة مع طاقم القاعة؟ || ينظّمهم: يوزّع الرتب (الطاولات) ويشرف على الخدمة | يطبخ لهم | يتسوّق لهم | لا شيء، يعمل في البار فقط
+
+2|Un cliente tiene una queja seria. ¿A quién se avisa? || Al maître (jefe de sala) | Al ayudante de cocina | Al proveedor | A nadie
+Um cliente tem uma queixa séria. A quem se avisa? || Ao maître (chefe de sala) | Ao ajudante de cozinha | Ao fornecedor | A ninguém
+A guest has a serious complaint. Who do you tell? || The maître d' (head waiter) | The kitchen assistant | The supplier | Nobody
+ar|زبون لديه شكوى جدية. من تُبلغ؟ || رئيس الصالة | مساعد المطبخ | المورّد | لا أحد

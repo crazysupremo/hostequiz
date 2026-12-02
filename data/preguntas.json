@@ -5760,6 +5760,468 @@
     "Menta",
     "Vainilla"
    ]
+  },
+  {
+   "id": "n325",
+   "c": "cafes",
+   "q": "¿Qué lleva un café vienés?",
+   "n": 2,
+   "a": [
+    "Café y nata montada por encima",
+    "Café con leche condensada",
+    "Café con whisky y nata",
+    "Café con helado de vainilla"
+   ]
+  },
+  {
+   "id": "n326",
+   "c": "cafes",
+   "q": "¿Qué lleva un café moca (mocha)?",
+   "n": 2,
+   "a": [
+    "Café, chocolate y leche, a veces con nata",
+    "Café, canela y miel",
+    "Café, ron y azúcar",
+    "Café y agua caliente"
+   ]
+  },
+  {
+   "id": "n327",
+   "c": "cafes",
+   "q": "¿Qué es un latte macchiato?",
+   "n": 2,
+   "a": [
+    "Leche caliente con espuma \"manchada\" con un poco de café, en vaso alto",
+    "Un café solo con una gota de leche",
+    "Un café con hielo y limón",
+    "Un café con licor de avellana"
+   ]
+  },
+  {
+   "id": "n328",
+   "c": "cafes",
+   "q": "¿Qué ingredientes lleva una leche manchada?",
+   "n": 2,
+   "a": [
+    "Mucha leche caliente y muy poco café",
+    "Mitad café y mitad leche",
+    "Café solo y nata",
+    "Leche fría y cacao"
+   ]
+  },
+  {
+   "id": "n329",
+   "c": "cafes",
+   "q": "¿Qué dos ingredientes lleva un café con leche?",
+   "n": 1,
+   "a": [
+    "Café y leche caliente",
+    "Café y nata",
+    "Café y leche condensada",
+    "Café y agua"
+   ]
+  },
+  {
+   "id": "n330",
+   "c": "cafes",
+   "q": "El café bombón lleva nata montada.",
+   "n": 2,
+   "vf": false
+  },
+  {
+   "id": "n331",
+   "c": "cafes",
+   "q": "¿Qué grupo son todas marcas de café?",
+   "n": 2,
+   "a": [
+    "Marcilla, Saimaza y Bonka",
+    "Smirnoff, Absolut y Eristoff",
+    "Larios, Gordon's y Beefeater",
+    "Brugal, Bacardi y Pampero"
+   ]
+  },
+  {
+   "id": "n332",
+   "c": "cafes",
+   "q": "Lavazza e Illy son marcas de café de…",
+   "n": 2,
+   "a": [
+    "Italia",
+    "Colombia",
+    "Brasil",
+    "Francia"
+   ]
+  },
+  {
+   "id": "n333",
+   "c": "cafes",
+   "q": "Nespresso es conocida sobre todo por su café en…",
+   "n": 2,
+   "a": [
+    "Cápsulas",
+    "Grano para moler",
+    "Bolsitas de té",
+    "Polvo con leche"
+   ]
+  },
+  {
+   "id": "n334",
+   "c": "cafes",
+   "q": "Nescafé es famosa por su café…",
+   "n": 2,
+   "a": [
+    "Soluble (instantáneo)",
+    "Torrefacto en grano",
+    "De cápsula de aluminio",
+    "Descafeinado de máquina"
+   ]
+  },
+  {
+   "id": "n335",
+   "c": "tes",
+   "q": "¿Cómo se prepara un té de bolsita?",
+   "n": 1,
+   "a": [
+    "Agua caliente sobre la bolsita, se deja reposar unos minutos y se retira",
+    "Se hierve la bolsita en leche",
+    "Se pone la bolsita en agua fría",
+    "Se mezcla con café"
+   ]
+  },
+  {
+   "id": "n336",
+   "c": "tes",
+   "q": "¿Qué se sirve aparte con un té?",
+   "n": 2,
+   "a": [
+    "Azúcar, y si lo pide, limón o leche",
+    "Hielo y sal",
+    "Nata montada",
+    "Un chupito de licor"
+   ]
+  },
+  {
+   "id": "n337",
+   "c": "tes",
+   "q": "¿Qué es el té rojo (pu-erh)?",
+   "n": 2,
+   "a": [
+    "Un té fermentado y envejecido, de sabor terroso",
+    "Un té con frutos rojos",
+    "Un rooibos con fresa",
+    "Un té verde con canela"
+   ]
+  },
+  {
+   "id": "n338",
+   "c": "tes",
+   "q": "El té se debe infusionar con agua caliente, no con agua fría.",
+   "n": 2,
+   "vf": true
+  },
+  {
+   "id": "n339",
+   "c": "vinos",
+   "q": "¿Qué es el verdejo?",
+   "n": 1,
+   "a": [
+    "Una uva blanca, típica de la D.O. Rueda",
+    "Una uva tinta de La Rioja",
+    "Un licor de hierbas",
+    "Un tipo de cava rosado"
+   ]
+  },
+  {
+   "id": "n340",
+   "c": "vinos",
+   "q": "¿En qué comunidad está la D.O. Rueda, famosa por el verdejo?",
+   "n": 2,
+   "a": [
+    "Castilla y León",
+    "Galicia",
+    "Cataluña",
+    "Andalucía"
+   ]
+  },
+  {
+   "id": "n341",
+   "c": "vinos",
+   "q": "¿Cómo suele ser un vino verdejo?",
+   "n": 2,
+   "a": [
+    "Blanco, fresco y afrutado, con un toque amargo al final",
+    "Tinto, con mucho cuerpo",
+    "Dulce y oscuro",
+    "Rosado con burbujas"
+   ]
+  },
+  {
+   "id": "n342",
+   "c": "vinos",
+   "q": "¿A qué temperatura se sirve un verdejo?",
+   "n": 2,
+   "a": [
+    "A unos 8–10 °C",
+    "A unos 16–18 °C",
+    "A temperatura ambiente, 25 °C",
+    "Casi congelado, 0 °C"
+   ]
+  },
+  {
+   "id": "n343",
+   "c": "vinos",
+   "q": "¿Con qué platos marida bien un verdejo?",
+   "n": 2,
+   "a": [
+    "Pescados, mariscos, arroces y ensaladas",
+    "Carnes de caza con salsas fuertes",
+    "Postres de chocolate",
+    "Quesos azules muy curados"
+   ]
+  },
+  {
+   "id": "n344",
+   "c": "vinos",
+   "q": "El verdejo es una uva tinta.",
+   "n": 2,
+   "vf": false
+  },
+  {
+   "id": "n345",
+   "c": "cocteleria",
+   "q": "¿Cuál de estas NO es una marca de vodka?",
+   "n": 2,
+   "a": [
+    "Bombay",
+    "Smirnoff",
+    "Absolut",
+    "Eristoff"
+   ]
+  },
+  {
+   "id": "n346",
+   "c": "cocteleria",
+   "q": "Absolut es un vodka de…",
+   "n": 3,
+   "a": [
+    "Suecia",
+    "Rusia",
+    "México",
+    "Escocia"
+   ]
+  },
+  {
+   "id": "n347",
+   "c": "montaje",
+   "q": "¿Qué se hace en la mise en place de la sala?",
+   "n": 2,
+   "a": [
+    "Preparar mesas, cubiertos, copas, servilletas, cartas y el aparador",
+    "Cobrar a los clientes",
+    "Fregar la cocina al cerrar",
+    "Hacer el inventario del mes"
+   ]
+  },
+  {
+   "id": "n348",
+   "c": "montaje",
+   "q": "¿Qué se prepara en la mise en place del bar?",
+   "n": 2,
+   "a": [
+    "Limones cortados, hielo, vasos limpios, botellas repuestas y café",
+    "Las mesas del comedor",
+    "Los turnos de la semana",
+    "La carta de postres"
+   ]
+  },
+  {
+   "id": "n349",
+   "c": "montaje",
+   "q": "La mise en place se hace cuando ya han llegado los clientes.",
+   "n": 2,
+   "vf": false
+  },
+  {
+   "id": "n350",
+   "c": "montaje",
+   "q": "Menú con sopa de primero y carne de segundo: ¿qué va a la derecha del plato, de fuera hacia dentro?",
+   "n": 2,
+   "a": [
+    "Cuchara sopera y cuchillo de carne",
+    "Cuchillo de carne y cuchara sopera",
+    "Tenedor y cuchillo",
+    "Solo la cuchara"
+   ]
+  },
+  {
+   "id": "n351",
+   "c": "montaje",
+   "q": "¿Por qué los cubiertos se colocan de fuera hacia dentro según el orden de los platos?",
+   "n": 2,
+   "a": [
+    "Porque el cliente usa primero los de fuera",
+    "Porque así caben más",
+    "Por superstición",
+    "Para que el camarero los cuente"
+   ]
+  },
+  {
+   "id": "n352",
+   "c": "montaje",
+   "q": "En el montaje del menú del día, ¿qué va en la mesa antes de que lleguen los clientes?",
+   "n": 2,
+   "a": [
+    "Plato de pan, cubiertos, copas y servilleta",
+    "La cuenta",
+    "Los platos de comida",
+    "El café"
+   ]
+  },
+  {
+   "id": "n353",
+   "c": "montaje",
+   "q": "Para un plato de carne, ¿cómo se colocan los cubiertos?",
+   "n": 2,
+   "a": [
+    "Cuchillo de carne a la derecha y tenedor de carne a la izquierda",
+    "Los dos a la derecha",
+    "Cuchillo a la izquierda y tenedor a la derecha",
+    "Los dos encima del plato"
+   ]
+  },
+  {
+   "id": "n354",
+   "c": "montaje",
+   "q": "Para una sopa, ¿qué cubierto se pone y dónde?",
+   "n": 2,
+   "a": [
+    "La cuchara sopera, a la derecha",
+    "La cuchara, a la izquierda",
+    "El tenedor, a la derecha",
+    "La cucharilla, encima del plato"
+   ]
+  },
+  {
+   "id": "n355",
+   "c": "montaje",
+   "q": "Para un plato de pescado, ¿cómo se colocan los cubiertos?",
+   "n": 2,
+   "a": [
+    "Pala de pescado a la derecha y tenedor de pescado a la izquierda",
+    "Cuchillo de carne a la derecha y cuchara a la izquierda",
+    "Pala a la izquierda y tenedor a la derecha",
+    "Solo un tenedor"
+   ]
+  },
+  {
+   "id": "n356",
+   "c": "montaje",
+   "q": "Para un plato de verduras (por ejemplo, una menestra), ¿qué cubierto se pone?",
+   "n": 2,
+   "a": [
+    "Solo el tenedor, a la derecha",
+    "Cuchillo y tenedor de carne",
+    "Pala y tenedor de pescado",
+    "La cuchara sopera, a la izquierda"
+   ]
+  },
+  {
+   "id": "n357",
+   "c": "montaje",
+   "q": "Al marcar un postre de cuchara (justo antes de servirlo), ¿dónde va la cucharilla?",
+   "n": 2,
+   "a": [
+    "A la derecha",
+    "A la izquierda",
+    "Dentro de la copa de agua",
+    "Debajo del plato"
+   ]
+  },
+  {
+   "id": "n358",
+   "c": "montaje",
+   "q": "Para fruta de postre, ¿qué cubiertos se ponen?",
+   "n": 2,
+   "a": [
+    "Cuchillo a la derecha y tenedor a la izquierda",
+    "Solo una cucharilla",
+    "Pala y tenedor de pescado",
+    "La cuchara sopera"
+   ]
+  },
+  {
+   "id": "n359",
+   "c": "montaje",
+   "q": "¿Qué es la pala de pescado?",
+   "n": 2,
+   "a": [
+    "Un cuchillo ancho y sin filo para separar el pescado de las espinas",
+    "Una cuchara grande para sopas",
+    "Un tenedor de dos púas",
+    "Una espátula de cocina"
+   ]
+  },
+  {
+   "id": "n360",
+   "c": "montaje",
+   "q": "La pala de pescado se coloca a la izquierda del plato.",
+   "n": 2,
+   "vf": false
+  },
+  {
+   "id": "n361",
+   "c": "montaje",
+   "q": "Con un plato de verduras se pone solo el tenedor, a la derecha.",
+   "n": 2,
+   "vf": true
+  },
+  {
+   "id": "n362",
+   "c": "servicio",
+   "q": "¿Cuál es una función del maître (jefe de sala)?",
+   "n": 2,
+   "a": [
+    "Recibir a los clientes, gestionar las reservas y acomodarlos en su mesa",
+    "Cocinar los platos principales",
+    "Fregar la vajilla",
+    "Descargar la mercancía"
+   ]
+  },
+  {
+   "id": "n363",
+   "c": "servicio",
+   "q": "¿Quién apunta las reservas y decide en qué mesa se sienta cada cliente?",
+   "n": 2,
+   "a": [
+    "El maître",
+    "El jefe de cocina",
+    "El sumiller",
+    "El ayudante de cocina"
+   ]
+  },
+  {
+   "id": "n364",
+   "c": "servicio",
+   "q": "¿Qué hace el maître con el personal de sala?",
+   "n": 2,
+   "a": [
+    "Lo organiza: reparte los rangos (mesas) y supervisa el servicio",
+    "Le cocina la comida",
+    "Le hace las compras",
+    "Nada, solo atiende el bar"
+   ]
+  },
+  {
+   "id": "n365",
+   "c": "servicio",
+   "q": "Un cliente tiene una queja seria. ¿A quién se avisa?",
+   "n": 2,
+   "a": [
+    "Al maître (jefe de sala)",
+    "Al ayudante de cocina",
+    "Al proveedor",
+    "A nadie"
+   ]
   }
  ],
  "niveles": {
